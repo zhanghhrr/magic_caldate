@@ -1,0 +1,125 @@
+:root {
+    --bg-color: #f0f0f3;
+    --key-bg: #e0e0e0;
+    --key-active: #d0d0d0;
+    --key-operator: #f8a000;
+    --key-operator-active: #e09000;
+    --key-equals: #f8a000;
+    --text-color: #333;
+    --display-color: #fff;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.display-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 20px 10px;
+    color: white;
+    text-align: right;
+    word-break: break-all;
+}
+
+.history {
+    font-size: 1.5rem;
+    color: #888;
+    min-height: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.main-output {
+    font-size: 4rem;
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding-bottom: 20px;
+}
+
+button {
+    border: none;
+    outline: none;
+    font-size: 1.8rem;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    cursor: pointer;
+    background-color: #333;
+    color: white;
+    transition: filter 0.1s, transform 0.05s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button:active {
+    filter: brightness(1.3);
+    transform: scale(0.95);
+}
+
+.key.func {
+    background-color: #a5a5a5;
+    color: black;
+}
+
+.key.operator {
+    background-color: #fe9f09;
+    font-size: 2rem;
+}
+
+.key.equals {
+    background-color: #fe9f09;
+}
+
+.key.zero {
+    grid-column: span 2;
+    border-radius: 40px;
+    aspect-ratio: auto;
+    justify-content: flex-start;
+    padding-left: 30px;
+}
+
+/* 适配不同屏幕高度 */
+@media (max-height: 600px) {
+    .keypad {
+        gap: 8px;
+    }
+    button {
+        font-size: 1.5rem;
+    }
+    .main-output {
+        font-size: 3rem;
+    }
+}
